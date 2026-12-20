@@ -97,7 +97,7 @@ jobs:
         cd /tmp/npm-test
         npm init -y
         npm install "$GITHUB_WORKSPACE"/bindings/javascript/tinykw-*.tgz
-        node --test tests/
+        node --test tests/test.mjs
 
     # this uploads the package as an artifact
     - uses: actions/upload-artifact@v4
@@ -106,7 +106,7 @@ jobs:
         path: bindings/javascript/tinykw-*.tgz
 
   publish-pypi:
-    needs: build-wheels
+    needs: [build-wheels, build-npm]
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/')
     permissions:
@@ -124,7 +124,7 @@ jobs:
           repository-url: https://upload.pypi.org/legacy/
 
   publish-npm:
-    needs: build-npm
+    needs: [build-wheels, build-npm]
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/')
     permissions:
