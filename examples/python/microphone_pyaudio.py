@@ -41,17 +41,14 @@ def main():
     # 1. Initialization of the engine.
     engine = TkwEngine(language="en")
 
-    # 2. Add the keywords to the engine. 
-    # add_keyword() returns a unique id associated with the keyword
-    keyword_ids = []
+    # 2. Add the keywords to the engine, each with a name.
     for k in range(nb_keywords):
-        kw_id = engine.add_keyword(data=keywords[k], detection_threshold=0.5)
-        keyword_ids.append(kw_id)
+        engine.add_keyword(name=keywords_names[k], data=keywords[k], detection_threshold=0.5)
 
-    # 3. Set the function called when a keyword is detected.
-    def on_detection(kw_id: int):
-        k = keyword_ids.index(kw_id)
-        print(termcolor.colored(f"{keywords_names[k]}", colors[k], attrs=["bold"]), "detected")
+    # 3. Set the function called when a keyword is detected. It receives the keyword's name.
+    def on_detection(name: str):
+        k = keywords_names.index(name)
+        print(termcolor.colored(name, colors[k], attrs=["bold"]), "detected")
     engine.set_callback(on_detection)
 
     # 4. Read and process microphone's data using Pyaudio.

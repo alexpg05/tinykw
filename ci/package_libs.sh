@@ -6,6 +6,7 @@ VERSION_TAG=$1
 for plat_dir in libs/*/; do
     plat_dir="${plat_dir%/}" 
     plat_name="${plat_dir##*/}"
+    [ "$plat_name" = "wasm" ] && continue  # distributed via npm
     DEPLOY_DIR="deploy_$plat_name"
 
     # copy header (cortex-m platforms have one per float ABI, all identical)

@@ -160,6 +160,7 @@ cython_debug/
 .vscode
 test.ipynb
 cheat_sheet.md
-python-binding/src/tinykw/libs
+bindings/python/src/tinykw/libs
 synchronize.sh
 rsync_exclude_list.txt
+bindings/javascript/src/libs

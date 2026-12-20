@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tinykw"
-version = "1.1.5"
+version = "1.1.6"
 description = "Python binding for TinyKW"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -15,7 +15,7 @@ keywords = ["keyword spotting", "wake word"]
 
 [project.urls]
 Homepage = "https://voyelle.io/tinykw"
-Repository = "https://github.com/voyelle-io/tinykw.git"
+Repository = "https://github.com/alexpg05/tinykw.git"
 
 [project.optional-dependencies]
 dev   = ["numpy", "scipy", "pytest"]

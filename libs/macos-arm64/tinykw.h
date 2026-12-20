@@ -1,7 +1,7 @@
 /**
  * TinyKW - A keyword spotting library
  *
- * Copyright (c) 2026 voyelle-io.
+ * Copyright (c) 2026 alexpg05 (https://github.com/alexpg05)
  * 
  * Licensed under the Apache License, Version 2.0.
  * See the LICENSE file in the root of this repository for full terms.
@@ -34,7 +34,7 @@
 
 #define TKW_VERSION_MAJOR 1
 #define TKW_VERSION_MINOR 1
-#define TKW_VERSION_PATCH 5
+#define TKW_VERSION_PATCH 6
 
 #define TKW_CTX_SIZE         17000
 #define TKW_AUDIO_FRAME_SIZE 480

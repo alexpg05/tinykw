@@ -1,0 +1,16 @@
+{
+  "name": "tinykw",
+  "version": "1.1.6",
+  "description": "JavaScript binding for TinyKW",
+  "type": "module",
+  "exports": "./src/tinykw.mjs",
+  "files": [
+    "src"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alexpg05/tinykw.git",
+    "directory": "bindings/javascript"
+  }
+}

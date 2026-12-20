@@ -19,12 +19,10 @@ testdata = [
 def test_tinykw(lang: str, wav_file: str, keyword_bytes: list):
     engine = TkwEngine(language=lang)
 
-    kw_id = engine.add_keyword(keyword_bytes, 0.5)
-    assert(isinstance(kw_id, int))
-    assert(kw_id >= 0)
+    engine.add_keyword("keyword", keyword_bytes, 0.5)
 
-    detected_ids = []
-    engine.set_callback(detected_ids.append)
+    detected = []
+    engine.set_callback(detected.append)
 
     audio_path = Path(__file__).resolve().parent / "audio_files" / wav_file
     sample_rate, data = wavfile.read(audio_path)
@@ -34,11 +32,11 @@ def test_tinykw(lang: str, wav_file: str, keyword_bytes: list):
     timesteps = data.shape[0] // engine.frame_size
     for t in range(timesteps):
         engine.process_frame(data[t * engine.frame_size: (t+1) * engine.frame_size])
-    assert(detected_ids == [kw_id])
+    assert(detected == ["keyword"])
 
     # no detection once the keyword is removed
-    engine.remove_keyword(kw_id)
-    detected_ids.clear()
+    engine.remove_keyword("keyword")
+    detected.clear()
     for t in range(timesteps):
         engine.process_frame(data[t * engine.frame_size: (t+1) * engine.frame_size])
-    assert(detected_ids == [])
+    assert(detected == [])

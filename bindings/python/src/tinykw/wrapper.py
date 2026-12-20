@@ -87,28 +87,30 @@ class TkwEngine:
         if not self._ctx:
             raise MemoryError("tkw_create failed")
         self.frame_size = AUDIO_FRAME_SIZE
+        self._names: dict[int, str] = {}  # keyword id -> name
 
-    def set_callback(self, callback: Callable[[int], None] | None) -> None:
+    def set_callback(self, callback: Callable[[str], None] | None) -> None:
         """
         Sets the function called when a keyword is detected.
 
         Args:
-            callback: function taking the ID of the detected keyword (as returned by add_keyword()),
+            callback: function taking the name of the detected keyword (as given to add_keyword()),
                 or None to remove the callback. It is called from within process_frame().
                 It is important to keep the callback short.
 
         Example:
-            engine.set_callback(lambda keyword_id: print(f"keyword {keyword_id} detected"))
+            engine.set_callback(lambda name: print(f"{name} detected"))
         """
-        self._c_callback = _TKW_CALLBACK(lambda keyword_id, user_ctx: callback(keyword_id)) if callback else _TKW_CALLBACK()
+        self._c_callback = _TKW_CALLBACK(lambda keyword_id, user_ctx: callback(self._names[keyword_id])) if callback else _TKW_CALLBACK()
         status = self._lib.tkw_set_callback(self._c_callback, None, self._ctx)
         self._check_status(status)
     
-    def add_keyword(self, data: list[int] | bytes, detection_threshold: float = 0.5) -> int:
+    def add_keyword(self, name: str, data: list[int] | bytes, detection_threshold: float = 0.5) -> None:
         """
         Adds a keyword to the engine.
 
         Args:
+            name: name of the keyword, passed to the callback when it is detected. Must be unique.
             data: 48 bytes keyword encoding (can be obtained from https://voyelle.io/tinykw).
             detection_threshold: value between 0 and 1. 
                 Controls how strict the engine is when deciding whether a detection is valid.
@@ -116,14 +118,13 @@ class TkwEngine:
                 A low value makes the engine more permissive: more detections are accepted (fewer misses, but more false positives).
                 This parameter may need tuning depending on the keyword, use case and environment. A good starting point is to set it mid-range at 0.5, and 
                 then eventually adjust it based on your tolerance for false positives vs missed detections.
-        
-        Returns:
-            id: the assigned keyword ID
 
         Example:
             data = [0x3f, 0x12, 0x00, ...]  # 48 bytes
-            id = engine.add_keyword(data, 0.75)
+            engine.add_keyword("hello world", data, 0.75)
         """
+        if name in self._names.values():
+            raise ValueError(f"keyword '{name}' already added")
         if isinstance(data, bytes):
             data = list(data)
         if len(data) != 48:
@@ -138,17 +139,21 @@ class TkwEngine:
                                     ctypes.byref(out_id), 
                                     self._ctx)
         self._check_status(status)
-        return out_id.value
+        self._names[out_id.value] = name
 
-    def remove_keyword(self, keyword_id: int) -> None:
+    def remove_keyword(self, name: str) -> None:
         """
         Removes a keyword from the engine.
 
         Args:
-            keyword_id: keyword ID, as returned by add_keyword().
+            name: name of the keyword, as given to add_keyword().
         """
+        keyword_id = next((i for i, n in self._names.items() if n == name), None)
+        if keyword_id is None:
+            raise ValueError(f"unknown keyword '{name}'")
         status = self._lib.tkw_remove_keyword(ctypes.c_uint8(keyword_id), self._ctx)
         self._check_status(status)
+        del self._names[keyword_id]
     
     def process_frame(self, waveform) -> None:
         """
