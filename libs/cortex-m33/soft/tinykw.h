@@ -34,7 +34,7 @@
 
 #define TKW_VERSION_MAJOR 1
 #define TKW_VERSION_MINOR 1
-#define TKW_VERSION_PATCH 6
+#define TKW_VERSION_PATCH 8
 
 #define TKW_CTX_SIZE         14000
 #define TKW_AUDIO_FRAME_SIZE 480
@@ -94,7 +94,7 @@ TKW_API tkw_status tkw_set_callback(tkw_callback user_cb, void* user_ctx, tkw_co
  * Adds a keyword to detect.
  *
  * Args:
- *  - data: 48-byte encoded keyword (can be obtained from https://www.voyelle.io/tinykw)
+ *  - data: 48-byte encoded keyword (can be obtained from https://tinykw.com/encoder)
  *  - detection_threshold: value between 0 and 255, controlling how strict the detection is.
  *      * Higher: fewer false positives, but more missed detections.
  *      * Lower:  fewer missed detections, but more false positives.

@@ -1,7 +1,8 @@
 {
   "name": "tinykw",
-  "version": "1.1.7",
-  "description": "JavaScript binding for TinyKW",
+  "version": "1.1.8",
+  "description": "Lightweight wake word detection and keyword spotting for browsers and Node.js (WebAssembly)",
+  "keywords": ["wake word", "keyword spotting", "voice", "speech", "wasm", "webassembly"],
   "type": "module",
   "exports": "./src/tinykw.mjs",
   "files": [

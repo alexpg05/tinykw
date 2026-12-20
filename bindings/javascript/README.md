@@ -15,7 +15,7 @@ import { TkwEngine } from "tinykw";
 
 const engine = await TkwEngine.create("es");
 
-// keyword encodings (48 bytes each) can be obtained from https://voyelle.io/tinykw
+// keyword encodings (48 bytes each) can be obtained from https://tinykw.com/encoder
 engine.addKeyword("hola mundo", holaMundoBytes, 0.5);
 engine.addKeyword("buenos días", buenosDiasBytes, 0.5);
 engine.setCallback((name) => console.log(`${name} detected`));

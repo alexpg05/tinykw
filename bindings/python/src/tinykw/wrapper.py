@@ -111,7 +111,7 @@ class TkwEngine:
 
         Args:
             name: name of the keyword, passed to the callback when it is detected. Must be unique.
-            data: 48 bytes keyword encoding (can be obtained from https://voyelle.io/tinykw).
+            data: 48 bytes keyword encoding (can be obtained from https://tinykw.com/encoder).
             detection_threshold: value between 0 and 1. 
                 Controls how strict the engine is when deciding whether a detection is valid.
                 A high value makes the engine more conservative: only high-scoring detections are accepted (fewer false positives, but more missed detections).

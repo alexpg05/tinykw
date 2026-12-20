@@ -1,6 +1,6 @@
 #include "keywords_encodings.h"
 /* 
-Encodings of keywords can be retrieved from https://voyelle.io/tinykw. 
+Encodings of keywords can be retrieved from https://tinykw.com/encoder.
 */
 const uint8_t kw_hello_world[48] = {
 	0x11, 0xb4, 0x15, 0xc0, 0x54, 0xb6, 0xcc, 0x22,

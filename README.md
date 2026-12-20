@@ -51,7 +51,7 @@ See [esp32-s3-keyword-spotting](https://github.com/alexpg05/esp32-s3-keyword-spo
 
 ## Custom keywords
 
-Encodings of keywords can be retrieved from the [web console](https://voyelle.io/tinykw). It outputs a binary representation ready to paste into the C, Python or JavaScript code.
+Encodings of keywords can be retrieved from the [web console](https://tinykw.com). It outputs a binary representation ready to paste into the C, Python or JavaScript code.
 
 ## License
 

@@ -7,7 +7,7 @@ import termcolor
 random.seed(1)
 
 def main():
-    # Encoding of keywords can be retrieved from https://voyelle.io/tinykw.
+    # Encoding of keywords can be retrieved from https://tinykw.com/encoder.
     kw_hello_world = [
         0x11, 0xb4, 0x15, 0xc0, 0x54, 0xb6, 0xcc, 0x22,
         0xc5, 0xb6, 0xd6, 0x2e, 0x7a, 0xe3, 0xb9, 0x75,
