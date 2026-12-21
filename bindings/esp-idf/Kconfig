@@ -1,0 +1,38 @@
+menu "TinyKW"
+
+    choice TINYKW_LANG_CHOICE
+        prompt "Language"
+        default TINYKW_LANG_EN
+        help
+            Language of the keyword spotting model.
+
+        config TINYKW_LANG_EN
+            bool "English"
+        config TINYKW_LANG_FR
+            bool "French"
+        config TINYKW_LANG_DE
+            bool "German"
+        config TINYKW_LANG_ES
+            bool "Spanish"
+        config TINYKW_LANG_IT
+            bool "Italian"
+        config TINYKW_LANG_PT
+            bool "Portuguese"
+        config TINYKW_LANG_ZH
+            bool "Chinese"
+        config TINYKW_LANG_JA
+            bool "Japanese"
+    endchoice
+
+    config TINYKW_LANG
+        string
+        default "en" if TINYKW_LANG_EN
+        default "fr" if TINYKW_LANG_FR
+        default "de" if TINYKW_LANG_DE
+        default "es" if TINYKW_LANG_ES
+        default "it" if TINYKW_LANG_IT
+        default "pt" if TINYKW_LANG_PT
+        default "zh" if TINYKW_LANG_ZH
+        default "ja" if TINYKW_LANG_JA
+
+endmenu

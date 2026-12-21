@@ -164,3 +164,5 @@ bindings/python/src/tinykw/libs
 synchronize.sh
 rsync_exclude_list.txt
 bindings/javascript/src/libs
+bindings/esp-idf/lib
+bindings/esp-idf/include
