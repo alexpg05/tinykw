@@ -160,8 +160,35 @@ jobs:
           components: "tinykw: bindings/esp-idf"
           namespace: "alexpg05"
 
+  publish-arduino:
+    needs: [build-wheels, build-npm]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/')
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout Arduino library repo
+        uses: actions/checkout@v4
+        with:
+          repository: alexpg05/tinykw-arduino-en
+          path: tinykw-arduino-en
+          ssh-key: ${{ secrets.ARDUINO_DEPLOY_KEY }}
+      - name: Update and tag Arduino library
+        working-directory: tinykw-arduino-en
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          mkdir -p src/esp32s3
+          cp ../libs/esp32s3/tinykw.h src/
+          cp ../libs/esp32s3/en/libtinykw.a src/esp32s3/
+          sed -i "s/^version=.*/version=$VERSION/" library.properties
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "$GITHUB_REF_NAME"
+          git tag "$GITHUB_REF_NAME"
+          git push origin HEAD "$GITHUB_REF_NAME"
+
   publish-release:
-    needs: [publish-pypi, publish-npm, publish-idf]
+    needs: [publish-pypi, publish-npm, publish-idf, publish-arduino]
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/')
     permissions:
