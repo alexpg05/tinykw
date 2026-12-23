@@ -166,7 +166,7 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/')
     strategy:
       matrix:
-        lang: [en]   # one Arduino library per language: add a language here and in bindings/arduino/languages.json
+        lang: [en, fr, de, es, it, pt, zh, ja]   # one Arduino library per language: add a language here and in bindings/arduino/languages.json
     steps:
       - uses: actions/checkout@v4
       - name: Checkout Arduino library repo
