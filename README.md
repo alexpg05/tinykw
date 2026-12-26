@@ -4,7 +4,7 @@
 
 TinyKW ("Tiny Keyword") is a lightweight, configurable, keyword spotting engine.
 
-It can be used for wake word detection and voice commands on cortex-M MCUs, ESP32, Raspberry Pi, web applications and desktops.
+It can be used for local wake word detection and voice commands on MCUs (Arm Cortex-M, ESP32-S3), Raspberry Pis, browsers and desktops.
 
 It supports 8 languages: English, French, German, Spanish, Italian, Portuguese, Chinese and Japanese.
 
@@ -44,10 +44,15 @@ See [bindings/python](bindings/python/).
 
 See [bindings/javascript](bindings/javascript/).
 
-## MCU demos
+## Android
+
+See [bindings/android](bindings/android/).
+
+## MCUs
 
 See [stm32f411-keyword-spotting](https://github.com/alexpg05/stm32f411-keyword-spotting) for a demo on STM32F411 board.\
-See [esp32-s3-keyword-spotting](https://github.com/alexpg05/esp32-s3-keyword-spotting) for a demo on ESP32-S3.
+See [esp32-s3-keyword-spotting](https://github.com/alexpg05/esp32-s3-keyword-spotting) for a demo on ESP32-S3.\
+See [tinykw-arduino-en](https://github.com/alexpg05/tinykw-arduino-en/) for an example on Arduino. Other languages are also available.
 
 ## Custom keywords
 
