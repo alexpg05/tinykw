@@ -13,6 +13,7 @@ This library includes the {{LANGUAGE}} model.
 ## Installation
 
 In the Arduino IDE, open the Library Manager, search for **{{NAME}}** and click Install.
+To use a different language, select the matching library `TinyKW_<lang>`.
 
 ## Usage
 

@@ -12,10 +12,6 @@ Then select the language in `idf.py menuconfig` → `Component config` → `Tiny
 
 See [esp32-s3-keyword-spotting](https://github.com/alexpg05/esp32-s3-keyword-spotting) for a full example.
 
-## Compatibility
-
-The library has been tested on IDF version 6.0.
-
 ## License
 
 TinyKW is licensed under the Apache License 2.0.
