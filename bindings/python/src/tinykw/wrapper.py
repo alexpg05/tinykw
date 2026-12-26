@@ -185,6 +185,7 @@ class TkwEngine:
         ctx = getattr(self, '_ctx', None)
         if ctx:
             self._lib.tkw_destroy(self._ctx)
+            self._ctx = None
 
     def __del__(self):
         self.close()
