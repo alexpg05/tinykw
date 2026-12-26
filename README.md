@@ -4,9 +4,11 @@
 
 TinyKW ("Tiny Keyword") is a lightweight, configurable, keyword spotting engine.
 
-It can be used for local wake word detection and voice commands on MCUs (Arm Cortex-M, ESP32-S3), Raspberry Pis, browsers and desktops.
+It can be used for local wake word detection and voice commands on MCUs, mobiles, browsers and desktops.
 
 It supports 8 languages: English, French, German, Spanish, Italian, Portuguese, Chinese and Japanese.
+
+Keyword encodings can be retrieved and tested in the [web console](https://tinykw.com/encoder), which produces a binary representation ready to paste into the code.
 
 ## C
 
@@ -50,13 +52,9 @@ See [bindings/android](bindings/android/).
 
 ## MCUs
 
-See [stm32f411-keyword-spotting](https://github.com/alexpg05/stm32f411-keyword-spotting) for a demo on STM32F411 board.\
-See [esp32-s3-keyword-spotting](https://github.com/alexpg05/esp32-s3-keyword-spotting) for a demo on ESP32-S3.\
-See [tinykw-arduino-en](https://github.com/alexpg05/tinykw-arduino-en/) for an example on Arduino. Other languages are also available.
-
-## Custom keywords
-
-Encodings of keywords can be retrieved from the [web console](https://tinykw.com). It outputs a binary representation ready to paste into the C, Python or JavaScript code.
+See [stm32f411-keyword-spotting](https://github.com/alexpg05/stm32f411-keyword-spotting) for a demo on an STM32F411 board (Arm Cortex-M), using STM32CubeMX and STM32CubeIDE.\
+See [esp32-s3-keyword-spotting](https://github.com/alexpg05/esp32-s3-keyword-spotting) for a demo on ESP32-S3 using the [esp-idf component](https://components.espressif.com/components/alexpg05/tinykw).\
+See [tinykw-arduino-en](https://github.com/alexpg05/tinykw-arduino-en/) for an example using the Arduino package from the Library Manager. A package for every language is available.
 
 ## License
 

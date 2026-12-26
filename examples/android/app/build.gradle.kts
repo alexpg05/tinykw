@@ -14,5 +14,5 @@ android {
 }
 
 dependencies {
-    implementation("com.tinykw:tinykw:1.1.11")
+    implementation("com.tinykw:tinykw:1.1.12")
 }
