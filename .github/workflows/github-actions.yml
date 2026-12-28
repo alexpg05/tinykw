@@ -105,8 +105,23 @@ jobs:
         name: npm-package
         path: bindings/javascript/tinykw-*.tgz
 
+  build-ios:
+    name: Build & Test Swift package
+    runs-on: macos-15
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Stage binaries
+      run: cp -R libs/ios bindings/ios/libs
+
+    - name: Test on iOS simulator
+      working-directory: bindings/ios
+      run: |
+        DEVICE=$(xcrun simctl list devices available | grep -m1 iPhone | grep -oE '[0-9A-F-]{36}')
+        xcodebuild test -scheme TinyKW-Package -destination "id=$DEVICE"
+
   publish-pypi:
-    needs: [build-wheels, build-npm]
+    needs: [build-wheels, build-npm, build-ios]
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/')
     permissions:
@@ -124,7 +139,7 @@ jobs:
           repository-url: https://upload.pypi.org/legacy/
 
   publish-npm:
-    needs: [build-wheels, build-npm]
+    needs: [build-wheels, build-npm, build-ios]
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/')
     permissions:
@@ -142,7 +157,7 @@ jobs:
         run: npm publish tinykw-*.tgz
 
   publish-idf:
-    needs: [build-wheels, build-npm]
+    needs: [build-wheels, build-npm, build-ios]
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/')
     permissions:
@@ -161,7 +176,7 @@ jobs:
           namespace: "alexpg05"
 
   publish-arduino:
-    needs: [build-wheels, build-npm]
+    needs: [build-wheels, build-npm, build-ios]
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/')
     strategy:
@@ -190,7 +205,7 @@ jobs:
           git push origin HEAD "$GITHUB_REF_NAME"
 
   publish-android:
-    needs: [build-wheels, build-npm]
+    needs: [build-wheels, build-npm, build-ios]
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/')
     steps:
@@ -208,8 +223,36 @@ jobs:
           ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_KEY }}
           ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_PASSWORD }}
 
+  publish-ios:
+    needs: [build-wheels, build-npm, build-ios]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/')
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout Swift package repo
+        uses: actions/checkout@v4
+        with:
+          repository: alexpg05/tinykw-swift
+          path: out
+          token: ${{ secrets.SWIFT_REPO_TOKEN }}
+      - name: Generate package
+        run: |
+          find out -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          python3 ci/build_swift_package.py "${GITHUB_REF_NAME#v}" out
+      - name: Commit, push, and create the release with the binaries
+        working-directory: out
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "$GITHUB_REF_NAME"
+          git push origin HEAD
+          gh release create "${GITHUB_REF_NAME#v}" ../TinyKW_*.xcframework.zip --repo alexpg05/tinykw-swift --target "$(git rev-parse HEAD)"
+        env:
+          GH_TOKEN: ${{ secrets.SWIFT_REPO_TOKEN }}
+
   publish-release:
-    needs: [publish-pypi, publish-npm, publish-idf, publish-arduino, publish-android]
+    needs: [publish-pypi, publish-npm, publish-idf, publish-arduino, publish-android, publish-ios]
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/')
     permissions:

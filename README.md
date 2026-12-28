@@ -50,6 +50,10 @@ See [bindings/javascript](bindings/javascript/).
 
 See [bindings/android](bindings/android/).
 
+## iOS
+
+See [bindings/ios](bindings/ios/).
+
 ## MCUs
 
 See [stm32f411-keyword-spotting](https://github.com/alexpg05/stm32f411-keyword-spotting) for a demo on an STM32F411 board (Arm Cortex-M), using STM32CubeMX and STM32CubeIDE.\
