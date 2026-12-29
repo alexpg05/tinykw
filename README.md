@@ -77,7 +77,7 @@ Binaries for Cortex-M (M4, M7, M33) are available from the [release page](https:
 
 ## Benchmark
 
-TinyKW was compared with openWakeWord and microWakeWord on 315 real recordings of "alexa". This is the only wake word with both trained models for those engines and a public set of human recordings. The recordings were tested clean and mixed with background noise at 10 dB SNR. Each engine uses the threshold that keeps it at or below 0.5 false alarms per hour on 5.4 hours of speech from the LibriSpeech dataset.
+TinyKW was compared with openWakeWord and microWakeWord on 315 real recordings of "alexa", because this is the only wake word with both trained models for those engines and a public set of human recordings. TinyKW was not trained on this wake word: the keyword was simply created in the web console, like any custom keyword. The recordings were tested clean and mixed with background noise at 10 dB SNR. Each engine uses the threshold that keeps it at or below 0.5 false alarms per hour on 5.4 hours of speech from the LibriSpeech dataset.
 
 <img src="assets/benchmark_miss_rate.png" alt="Miss rate: TinyKW 1.3% clean and noisy, openWakeWord 3.8% / 2.9%, microWakeWord 5.4% / 6.3%" width="600">
 
