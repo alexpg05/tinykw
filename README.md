@@ -17,6 +17,7 @@
 - Custom keywords without training, created and tested in the [web console](https://tinykw.com/encoder).
 - Can run up to 20 keywords simultaneously.
 - Small footprint: about 300 KB of flash and 20 KB of RAM on Cortex-M4.
+- Better performance than popular solutions on our [benchmark](#benchmark), both in terms of accuracy and CPU usage.
 
 ## C
 
@@ -73,6 +74,14 @@ Libraries are available in the Library Manager, one per language (TinyKW_EN, Tin
 ## STM32 and other Arm Cortex-M
 
 Binaries for Cortex-M (M4, M7, M33) are available from the [release page](https://github.com/alexpg05/tinykw/releases). See [examples/stm32f4](examples/stm32f4/) for a demo on an STM32F411 board, using STM32CubeMX and STM32CubeIDE.
+
+## Benchmark
+
+TinyKW was compared with openWakeWord and microWakeWord on 315 real recordings of "alexa". This is the only wake word with both trained models for those engines and a public set of human recordings. The recordings were tested clean and mixed with background noise at 10 dB SNR. Each engine uses the threshold that keeps it at or below 0.5 false alarms per hour on 5.4 hours of speech from the LibriSpeech dataset.
+
+<img src="assets/benchmark_miss_rate.png" alt="Miss rate: TinyKW 1.3% clean and noisy, openWakeWord 3.8% / 2.9%, microWakeWord 5.4% / 6.3%" width="600">
+
+TinyKW also has the lowest CPU usage. See [tinykw-benchmark](https://github.com/alexpg05/tinykw-benchmark) for more details.
 
 ## License
 

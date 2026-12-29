@@ -9,6 +9,11 @@
    id="svg1"
    xmlns="http://www.w3.org/2000/svg"
    xmlns:svg="http://www.w3.org/2000/svg">
+  <style>
+    /* The green bar pulses, like a keyword being detected */
+    #rect6-3 { animation: pulse 2s infinite; }
+    @keyframes pulse { 50% { opacity: 0.4; } }
+  </style>
   <defs
      id="defs1" />
   <g
