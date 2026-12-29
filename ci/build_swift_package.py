@@ -3,7 +3,7 @@ Generates the Swift package (tinykw-swift repository) from bindings/ios.
 The binaries are zips attached to the tinykw-swift release, written to the current directory (TinyKW_<lang>.xcframework.zip).
 
 Usage: python ci/build_swift_package.py <version> <output_dir>
-Example: python ci/build_swift_package.py 1.1.12 tinykw-swift
+Example: python ci/build_swift_package.py 1.2.0 tinykw-swift
 """
 import hashlib
 import shutil

@@ -37,7 +37,7 @@ android {
 mavenPublishing {
     publishToMavenCentral()
     signAllPublications()
-    coordinates("com.tinykw", "tinykw", "1.1.12")
+    coordinates("com.tinykw", "tinykw", "1.2.0")
     pom {
         name = "TinyKW"
         description = "Lightweight wake word detection and keyword spotting for Android"
