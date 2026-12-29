@@ -64,7 +64,7 @@ See [bindings/ios](bindings/ios/).
 
 ## ESP-IDF
 
-An [ESP-IDF component](https://components.espressif.com/components/alexpg05/tinykw) is available along with a [demo](https://github.com/alexpg05/esp32-s3-keyword-spotting) on the ESP32-S3.
+An [ESP-IDF component](https://components.espressif.com/components/alexpg05/tinykw) is available. See [examples/esp32-s3](examples/esp32-s3/) for a demo on the ESP32-S3.
 
 ## Arduino
 
@@ -72,7 +72,7 @@ Libraries are available in the Library Manager, one per language (TinyKW_EN, Tin
 
 ## STM32 and other Arm Cortex-M
 
-Binaries for Cortex-M (M4, M7, M33) are available from the [release page](https://github.com/alexpg05/tinykw/releases). See [stm32f411-keyword-spotting](https://github.com/alexpg05/stm32f411-keyword-spotting) for a demo on an STM32F411 board, using STM32CubeMX and STM32CubeIDE.
+Binaries for Cortex-M (M4, M7, M33) are available from the [release page](https://github.com/alexpg05/tinykw/releases). See [examples/stm32f4](examples/stm32f4/) for a demo on an STM32F411 board, using STM32CubeMX and STM32CubeIDE.
 
 ## License
 

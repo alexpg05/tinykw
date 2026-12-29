@@ -10,7 +10,7 @@ idf.py add-dependency "alexpg05/tinykw"
 
 Then select the language in `idf.py menuconfig` → `Component config` → `TinyKW` → `Language` (English by default).
 
-See [esp32-s3-keyword-spotting](https://github.com/alexpg05/esp32-s3-keyword-spotting) for a full example.
+See [examples/esp32-s3](https://github.com/alexpg05/tinykw/tree/main/examples/esp32-s3) for a full example.
 
 ## License
 
