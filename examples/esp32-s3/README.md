@@ -53,7 +53,7 @@ then `SPI RAM config` > `Mode (Octal Mode PSRAM)`, `Set RAM clock speed (80 MHz)
 ## Using another language
 
 Select the language in `idf.py menuconfig` → `Component config` → `TinyKW` → `Language` (English by default).
-You can choose between English, French, German, Spanish, Italian, Portuguese, Chinese and Japanese.
+You can choose between English, English-small, French, German, Spanish, Italian, Portuguese, Chinese and Japanese.
 Make sure the keywords are of the selected language.
 
 ## Using other keywords
