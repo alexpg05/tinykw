@@ -8,7 +8,7 @@ In your app's `app/build.gradle.kts`:
 
 ```kotlin
 dependencies {
-    implementation("com.tinykw:tinykw:1.2.0")
+    implementation("com.tinykw:tinykw:1.3.0")
 }
 ```
 

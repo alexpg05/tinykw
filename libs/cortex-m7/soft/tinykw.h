@@ -33,7 +33,7 @@
 #endif
 
 #define TKW_VERSION_MAJOR 1
-#define TKW_VERSION_MINOR 2
+#define TKW_VERSION_MINOR 3
 #define TKW_VERSION_PATCH 0
 
 #define TKW_CTX_SIZE         15000

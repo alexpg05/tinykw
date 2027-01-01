@@ -10,7 +10,7 @@ Or, to use it from another Swift package, in its `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/alexpg05/tinykw-swift", from: "1.2.0"),
+    .package(url: "https://github.com/alexpg05/tinykw-swift", from: "1.3.0"),
 ],
 targets: [
     .target(name: "MyLibrary", dependencies: [.product(name: "TinyKW-en", package: "tinykw-swift")]),

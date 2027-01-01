@@ -8,6 +8,8 @@ menu "TinyKW"
 
         config TINYKW_LANG_EN
             bool "English"
+        config TINYKW_LANG_EN_SMALL
+            bool "English (small model)"
         config TINYKW_LANG_FR
             bool "French"
         config TINYKW_LANG_DE
@@ -27,6 +29,7 @@ menu "TinyKW"
     config TINYKW_LANG
         string
         default "en" if TINYKW_LANG_EN
+        default "en_small" if TINYKW_LANG_EN_SMALL
         default "fr" if TINYKW_LANG_FR
         default "de" if TINYKW_LANG_DE
         default "es" if TINYKW_LANG_ES
